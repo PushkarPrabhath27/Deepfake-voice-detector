@@ -1,0 +1,9 @@
+{
+  "EER": 12.8453,
+  "EER_at_0360": 14.5575,
+  "AUC": 0.9475,
+  "ECE": 0.135,
+  "optimal_threshold": 0.36,
+  "architecture": "ConformerBranch_v2",
+  "loss": "FocalLoss+SupConLoss"
+}

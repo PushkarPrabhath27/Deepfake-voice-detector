@@ -1,0 +1,14 @@
+attack,vocoder,n_fake,eer,mindcf,auc
+A07,Griffin-Lim (vocoder-free),2489,0.4021,0.00205,0.999836
+A08,WaveNet vocoder,2544,1.6401,0.006205,0.992187
+A09,Griffin-Lim (vocoder-free),2502,0.0268,0.0001,0.999999
+A10,WaveRNN vocoder,2531,2.2956,0.010515,0.98458
+A11,Griffin-Lim (vocoder-free),2576,0.1909,0.000898,0.999961
+A12,WaveNet vocoder,2500,0.1939,0.001104,0.999953
+A13,Griffin-Lim (vocoder-free),2502,0.0,0.0,1.0
+A14,WaveGlow vocoder,2517,0.3467,0.00138,0.99989
+A15,WaveRNN vocoder,2542,0.9084,0.005828,0.998359
+A16,Waveform concatenation,2488,0.1944,0.000891,0.999972
+A17,Neural vocoder (hybrid),2483,0.9527,0.003805,0.99863
+A18,Waveform filtering,2571,1.1796,0.005891,0.997022
+A19,WaveRNN vocoder,2528,0.4124,0.001299,0.99952

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.609544,
+  "ece_before": 0.07316,
+  "ece_after": 0.051555,
+  "nll_before": 0.168902,
+  "nll_after": 0.147175,
+  "n_val_samples": 24844,
+  "source_mode": "logit"
+}

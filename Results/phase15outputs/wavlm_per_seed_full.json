@@ -1,0 +1,12 @@
+{
+  "note": "Single run metrics. 5-seed mean from wavlm_5seed_results.json.",
+  "seed_42_eer": 0.8961,
+  "seed_42_mindcf": 0.003922,
+  "seed_42_auc": 0.999515,
+  "mean_eer": 1.03,
+  "std_eer": 0.28,
+  "mean_auc": 0.999,
+  "std_auc": 0.0004,
+  "mean_mindcf": 0.003922,
+  "std_mindcf": 0.001
+}

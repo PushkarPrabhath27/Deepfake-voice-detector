@@ -1,0 +1,61 @@
+﻿Train: 25,380 | Val: 24,844 | Test: 36,501
+Train fake: 22,800
+Val   fake: 22,296
+Test  fake: 32,773
+
+=== ALL KEYS in val[0] ===
+['filepath', 'label', 'attack_type', 'speaker_id', 'source', 'codec_label', 'spec_path']
+
+=== Sample val real item ===
+{
+  "filepath": "/kaggle/input/datasets/awsaf49/asvpoof-2019-dataset/LA/LA/ASVspoof2019_LA_dev/flac/LA_D_4838520.flac",
+  "label": 0,
+  "attack_type": "bonafide",
+  "speaker_id": "asv_LA_0077",
+  "source": "asvspoof2019_la",
+  "codec_label": 0,
+  "spec_path": "/kaggle/working/spectrograms/val/0000009.npz"
+}
+=== Sample val fake item ===
+{
+  "filepath": "/kaggle/input/datasets/awsaf49/asvpoof-2019-dataset/LA/LA/ASVspoof2019_LA_dev/flac/LA_D_8091393.flac",
+  "label": 1,
+  "attack_type": "A06",
+  "speaker_id": "asv_LA_0073",
+  "source": "asvspoof2019_la",
+  "codec_label": 1,
+  "spec_path": "/kaggle/working/spectrograms/val/0000000.npz"
+}
+=== Sample test fake item ===
+{
+  "filepath": "/kaggle/input/datasets/awsaf49/asvpoof-2019-dataset/LA/LA/ASVspoof2019_LA_eval/flac/LA_E_2633654.flac",
+  "label": 1,
+  "attack_type": "A12",
+  "speaker_id": "asv_LA_0025",
+  "source": "asvspoof2019_la",
+  "codec_label": 0,
+  "spec_path": "/kaggle/working/spectrograms/test/0000000.npz"
+}
+
+=== CODEC DISTRIBUTION ===
+train: {'MISSING': 25380}
+val: {'MISSING': 24844}
+test: {'MISSING': 36501}
+
+=== SPEAKER/TTS DISTRIBUTION (FAKES ONLY) ===
+val [speaker_id]: {'asv_LA_0074': 2484, 'asv_LA_0078': 2484, 'asv_LA_0077': 2484, 'asv_LA_0069': 2484, 'asv_LA_0072': 2484, 'asv_LA_0075': 2484, 'asv_LA_0073': 1848, 'asv_LA_0076': 1848, 'asv_LA_0071': 1848, 'asv_LA_0070': 1848}
+test [speaker_id]: {'asv_LA_0047': 884, 'asv_LA_0024': 876, 'asv_LA_0042': 873, 'asv_LA_0031': 870, 'asv_LA_0010': 863, 'asv_LA_0027': 860, 'asv_LA_0026': 855, 'asv_LA_0004': 853, 'asv_LA_0033': 853, 'asv_LA_0045': 849}
+
+=== SPEC PATH PATTERN ANALYSIS ===
+val fake paths:
+  /kaggle/working/spectrograms/val/0000000.npz
+  /kaggle/working/spectrograms/val/0000001.npz
+  /kaggle/working/spectrograms/val/0000002.npz
+  /kaggle/working/spectrograms/val/0000003.npz
+  /kaggle/working/spectrograms/val/0000004.npz
+test fake paths:
+  /kaggle/working/spectrograms/test/0000000.npz
+  /kaggle/working/spectrograms/test/0000001.npz
+  /kaggle/working/spectrograms/test/0000002.npz
+  /kaggle/working/spectrograms/test/0000003.npz
+  /kaggle/working/spectrograms/test/0000004.npz

@@ -1,0 +1,15 @@
+{
+  "model": "WavLM-base-plus",
+  "trained_on": "ASVspoof 2019 LA",
+  "evaluated_on": "ASVspoof 2021 LA",
+  "n_samples": 148176,
+  "eer": 6.399604,
+  "mindcf": 0.024735,
+  "auc": 0.98328,
+  "reference_2019": {
+    "eer": 1.03,
+    "std": 0.28
+  },
+  "eer_increase_pp": 5.3696,
+  "paper_sentence": "When evaluated on the ASVspoof 2021 LA evaluation set (148,176 utterances) recorded under more challenging codec and channel conditions absent from the training data, our frozen WavLM model achieves 6.40\\% EER without any retraining, demonstrating genuine cross-corpus zero-shot generalization."
+}

@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark results, please cite the IEEE NETCRYPT 2026 paper."
+title: "Zero-Shot Deepfake Voice Detection via Frozen Self-Supervised Representations: A Lightweight Edge-Deployable Architecture"
+type: software
+authors:
+  - family-names: "Prabhath R"
+    given-names: "Pushkar"
+    affiliation: "Department of Computer Science and Engineering, Amrita Vishwa Vidyapeetham"
+  - family-names: "Reddy"
+    given-names: "V Sonika"
+    affiliation: "Department of Computer Science and Engineering, Amrita Vishwa Vidyapeetham"
+  - family-names: "Miryala"
+    given-names: "Sai Nithya"
+    affiliation: "Department of Computer Science and Engineering, Amrita Vishwa Vidyapeetham"
+  - family-names: "Thiyam"
+    given-names: "Bidyapathi"
+    affiliation: "Department of Computer Science and Engineering, Amrita Vishwa Vidyapeetham"
+repository-code: "https://github.com/PushkarPrabhath27/Deepfake-voice-detector"
+license: MIT
+keywords:
+  - deepfake-detection
+  - voice-anti-spoofing
+  - self-supervised-learning
+  - wavlm
+  - wav2vec2
+  - asvspoof
+  - zero-shot-learning
+preferred-citation:
+  type: conference-paper
+  title: "Zero-Shot Deepfake Voice Detection via Frozen Self-Supervised Representations: A Lightweight Edge-Deployable Architecture"
+  authors:
+    - family-names: "Prabhath R"
+      given-names: "Pushkar"
+    - family-names: "Reddy"
+      given-names: "V Sonika"
+    - family-names: "Miryala"
+      given-names: "Sai Nithya"
+    - family-names: "Thiyam"
+      given-names: "Bidyapathi"
+  collection-title: "Proceedings of the IEEE International Conference on Network and Cryptology (NETCRYPT 2026)"
+  year: 2026
+  notes: "Accepted; IEEE Xplore publication URL pending."

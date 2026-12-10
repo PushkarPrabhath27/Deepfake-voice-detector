@@ -1,0 +1,47 @@
+{
+  "AMR-NB": {
+    "optimal_threshold": 0.3471,
+    "eer": 10.3683,
+    "mean_fake": 0.8048,
+    "mean_real": 0.2108,
+    "separation": 0.5941,
+    "n_samples": 7300,
+    "use_per_codec_threshold": true
+  },
+  "G711a": {
+    "optimal_threshold": 0.3527,
+    "eer": 11.2713,
+    "mean_fake": 0.8044,
+    "mean_real": 0.218,
+    "separation": 0.5864,
+    "n_samples": 7300,
+    "use_per_codec_threshold": true
+  },
+  "G711u": {
+    "optimal_threshold": 0.352,
+    "eer": 9.9424,
+    "mean_fake": 0.8128,
+    "mean_real": 0.2187,
+    "separation": 0.594,
+    "n_samples": 7301,
+    "use_per_codec_threshold": true
+  },
+  "GSM-FR": {
+    "optimal_threshold": 0.3541,
+    "eer": 11.4058,
+    "mean_fake": 0.8054,
+    "mean_real": 0.2208,
+    "separation": 0.5846,
+    "n_samples": 7300,
+    "use_per_codec_threshold": true
+  },
+  "Opus": {
+    "optimal_threshold": 0.3522,
+    "eer": 10.5732,
+    "mean_fake": 0.8108,
+    "mean_real": 0.2155,
+    "separation": 0.5952,
+    "n_samples": 7300,
+    "use_per_codec_threshold": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "ks_stat_real": 0.1560733830013223,
+  "p_real": 1.2254845406644686e-32,
+  "ks_stat_fake": 0.19070161432407645,
+  "p_fake": 0.0,
+  "gap_detected": true,
+  "decision": "DISTRIBUTION_GAP_DETECTED",
+  "n_val_real": 12422,
+  "n_val_fake": 12422,
+  "n_test_real": 18251,
+  "n_test_fake": 18250
+}

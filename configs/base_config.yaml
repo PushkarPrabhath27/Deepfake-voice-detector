@@ -1,0 +1,149 @@
+# ============================================================================
+# DeepFake Voice Detector — Base Configuration
+# ============================================================================
+# This is the master config. Training and deployment configs override values.
+# All numerical constants referenced in code MUST come from here.
+# ============================================================================
+
+# ── Audio Parameters ─────────────────────────────────────────────────────────
+audio:
+  sample_rate: 8000           # Telephone-quality sample rate
+  segment_length_sec: 2.0     # Analysis window duration
+  segment_samples: 16000      # 2.0 * 8000
+  overlap_ratio: 0.5          # 50% overlap for streaming inference
+
+# ── Mel Spectrogram ──────────────────────────────────────────────────────────
+mel_spectrogram:
+  n_fft: 512
+  hop_length: 160
+  n_mels: 128
+  fmin: 0
+  fmax: 4000                  # Nyquist at 8kHz = 4000 Hz
+  power: 2.0
+  window: hann
+  output_shape: [128, 201]    # [n_mels, time_frames]
+
+# ── Constant-Q Transform ────────────────────────────────────────────────────
+cqt:
+  hop_length: 160
+  fmin: 32.703                # C1 note in Hz
+  n_bins: 84                  # 7 octaves × 12 bins/octave
+  bins_per_octave: 12
+  filter_scale: 1
+  output_shape: [84, 201]
+
+# ── Phase Spectrogram ────────────────────────────────────────────────────────
+phase:
+  n_fft: 512
+  hop_length: 160
+  n_freqs: 257                # n_fft/2 + 1
+  output_shape: [257, 201]
+  num_channels: 2             # unwrapped phase + group delay
+
+# ── Model Architecture ──────────────────────────────────────────────────────
+model:
+  d_model: 256                # Transformer hidden dimension
+  nhead: 8                    # Multi-head attention heads
+  num_layers: 4               # Transformer encoder layers
+  dim_feedforward: 1024       # FFN intermediate dimension
+  dropout: 0.1                # Standard dropout rate
+  activation: gelu            # Activation function
+  pre_norm: true              # LayerNorm before attention (more stable)
+  codec_classifier_hidden: 128
+  num_codecs: 5               # g711_ulaw, g711_alaw, amr_nb, opus, gsm
+
+# ── Codec Index Mapping ─────────────────────────────────────────────────────
+codec_index:
+  g711_ulaw: 0
+  g711_alaw: 1
+  amr_nb: 2
+  opus: 3
+  gsm: 4
+
+# ── Phone Channel Simulation ────────────────────────────────────────────────
+phone_channel:
+  codecs: [g711_ulaw, g711_alaw, amr_nb, opus, gsm]
+  codec_weights: [0.30, 0.20, 0.20, 0.20, 0.10]
+  snr_min_db: 10
+  snr_max_db: 30
+  reverb_rt60_min: 0.1
+  reverb_rt60_max: 0.5
+  packet_loss_min: 0.05
+  packet_loss_max: 0.15
+  noise_prob: 0.6             # Probability of applying noise
+  reverb_prob: 0.4            # Probability of applying reverb
+  packet_loss_prob: 0.3       # Probability of applying packet loss
+
+# ── Training ─────────────────────────────────────────────────────────────────
+training:
+  epochs: 50
+  batch_size: 32
+  gradient_accumulation_steps: 4
+  effective_batch_size: 128   # batch_size × grad_accum
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  beta1: 0.9
+  beta2: 0.999
+  max_grad_norm: 1.0
+  label_smoothing: 0.1
+  warmup_epochs: 5
+  min_lr: 1.0e-6
+  early_stopping_patience: 10
+  num_workers: 8
+  pin_memory: true
+  seed: 42
+
+# ── Loss Weights ─────────────────────────────────────────────────────────────
+loss_weights:
+  mel: 1.0
+  cqt: 1.0
+  phase: 1.0
+  codec: 0.5                  # Auxiliary task weight
+
+# ── SpecAugment ──────────────────────────────────────────────────────────────
+spec_augment:
+  freq_mask_param: 15         # F parameter
+  freq_mask_count: 2          # Number of frequency masks
+  time_mask_param: 35         # T parameter
+  time_mask_count: 2          # Number of time masks
+  mask_value: 0.0             # Fill value for masks
+
+# ── MC Dropout ───────────────────────────────────────────────────────────────
+mc_dropout:
+  num_passes: 30              # Stochastic forward passes
+  uncertainty_threshold: 0.15 # Above this → model is uncertain
+
+# ── Continual Learning (EWC) ────────────────────────────────────────────────
+continual_learning:
+  memory_buffer_size_per_codec: 200
+  total_buffer_size: 1000     # 5 codecs × 200
+  finetune_epochs: 5
+  finetune_lr: 1.0e-5
+  ewc_lambda: 1000            # EWC regularization strength
+
+# ── Three-Tier Routing Decision ─────────────────────────────────────────────
+three_tier_routing:
+  auto_pass_threshold: 0.90   # Confidence above this → auto pass
+  flag_threshold: 0.70        # Confidence between flag and auto_pass → flagged
+  block_spoof_prob: 0.90      # Spoof prob above this + high confidence → block
+  human_review_uncertainty: 0.15  # Uncertainty above this → human review
+
+# ── Evaluation ───────────────────────────────────────────────────────────────
+evaluation:
+  p_target: 0.05              # ASVspoof target prior
+  c_fa: 1.0                   # False alarm cost
+  c_miss: 1.0                 # Miss cost
+  calibration_bins: 10        # ECE bins
+  num_seeds: 3                # For multi-seed ablation runs
+
+# ── Paths ────────────────────────────────────────────────────────────────────
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  simulated_data: data/simulated
+  noise_library: data/noise_library
+  splits: data/splits
+  checkpoints: checkpoints
+  logs: logs
+  evaluation: evaluation
+  onnx_models: models/final

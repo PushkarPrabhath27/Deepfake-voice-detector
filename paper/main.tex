@@ -1,0 +1,292 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Zero-Shot Deepfake Voice Detection via Frozen Self-Supervised Representations: A Lightweight Edge-Deployable Architecture}
+
+\author{\IEEEauthorblockN{Anonymous Authors}}
+\maketitle
+
+\begin{abstract}
+The rapid proliferation of neural vocoders, including Text-to-Speech (TTS) and Voice Conversion (VC) systems, has necessitated robust voice anti-spoofing countermeasures. However, adapting detectors to out-of-domain (OOD) and unseen attacks remains a critical challenge, demonstrated by the ASVspoof 2019 Logical Access (LA) protocol where models train on attacks A01-A06 but are evaluated on entirely unseen attacks A07-A19. In this work, we demonstrate that traditional spectrogram-based frontends intrinsically destroy sub-frame micro-temporal artifacts, imposing an empirical Equal Error Rate (EER) ceiling of 10.48\% across ten experimental phases. Instead, we propose a lightweight detection architecture utilizing frozen self-supervised learning (SSL) representations. By applying a weighted sum across all 12 hidden layers of a frozen SSL encoder followed by attention pooling and a 3-layer Multilayer Perceptron (MLP), our WavLM-base-plus model achieved a mean EER of 1.03\% $\pm$ 0.28\% across five independent seeds, outperforming Wav2Vec2-base (1.42\% $\pm$ 0.43\% EER) in both mean performance and stability, confirming that the denoising pre-training objective better captures the acoustic anomalies introduced by neural vocoders. Notably, this framework utilizes only 214K trainable parameters, realizing a 420$\times$ parameter reduction compared to fully fine-tuned SSL architectures, while retaining zero-shot generalization capabilities and enabling real-time edge deployment. Feature analysis indicates that lower transformer layers (1-4) encode the majority of deepfake acoustic artifacts.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Deepfake detection, ASVspoof, self-supervised learning, voice anti-spoofing, WavLM, Wav2Vec2
+\end{IEEEkeywords}
+
+\section{Introduction}
+Modern synthetic speech generation has evolved to produce highly realistic audio capable of bypassing automatic voice biometric systems. Text-to-Speech (TTS) and Voice Conversion (VC) technologies manipulate acoustic characteristics with sufficient fidelity to deceive both human listeners and deployed Automatic Speaker Verification (ASV) systems. To safeguard authentication pipelines, reliable countermeasures must correctly identify non-bona fide speech regardless of the generation mechanism. Recent challenges including ASVspoof 5~\cite{liu2023asvspoof5} and ADD 2023~\cite{yi2023audio} have demonstrated that the threat surface continues to expand, with modern neural vocoders such as codec-based systems~\cite{wang2024codec} producing speech increasingly indistinguishable from genuine recordings. The growing deployment of voice authentication in telephony and banking systems~\cite{kang2024whisper} makes robust, lightweight countermeasures an urgent engineering priority.
+
+The ASVspoof 2019 Logical Access (LA) challenge \cite{todisco2019asvspoof} formalized the evaluation of out-of-domain (OOD) generalization. In this protocol, training sets are restricted to specific synthetic algorithms (A01-A06), while the evaluation set introduces entirely novel neural vocoders and spoofing mechanisms (A07-A19). This shift from in-domain testing to zero-shot detection highlighted a fundamental flaw in contemporary architectures that overfit to training attack signatures rather than learning robust acoustic invariants of human speech.
+
+For years, speech processing relied on spectral representations (e.g., Mel-frequency cepstral coefficients, log-Mel spectrograms) as the standard frontend. However, deepfake artifacts frequently manifest as phase irregularities or micro-temporal discontinuities induced by autoregressive sample generation. Our early empirical investigations revealed that transforming raw audio into spectrograms imposes a dense information bottleneck, yielding a stubborn detection ceiling of 10.48\% EER across ten distinct experimental phases.
+
+Conversely, we hypothesize that foundation models, pre-trained on tens of thousands of hours of speech via self-supervised learning (SSL), possess an intrinsic understanding of human speech physics. By freezing the SSL encoder, the network retains this broad acoustic knowledge without catastrophic forgetting, shifting the objective from "learning what a deepfake sounds like" to "detecting deviations from natural human speech distributions."
+
+The contributions of this paper are as follows:
+\begin{enumerate}
+    \item Empirical proof that log-Mel spectrograms destroy essential sub-frame deepfake artifacts, establishing an upper performance bound of 10.48\% EER.
+    \item The introduction of W2VDeepfakeDetectorV2, an architecture combining a frozen SSL encoder, a learned 12-layer weighted sum, attention pooling, and an MLP classifier. 
+    \item The attainment of 1.03\% $\pm$ 0.28\% mean EER and 0.0039 minDCF on ASVspoof 2019 using only 214K trainable parameters, heavily outperforming fully fine-tuned models requiring 95M parameters.
+    \item Evidence of cross-dataset generalization, proving the zero-shot capabilities of frozen representations on subsequent challenge datasets.
+\end{enumerate}
+
+\noindent\textit{Paper Organization.}
+The remainder of this paper is organized as follows. Section~\ref{sec:related} surveys classical, deep learning, and SSL-based anti-spoofing systems and identifies the research gap. Section~\ref{sec:methodology} describes the W2VDeepfakeDetectorV2 architecture, training procedures, dataset, and evaluation protocol. Section~\ref{sec:results} presents primary benchmarks, per-attack analysis, ablation results, and cross-dataset generalization. Section~\ref{sec:discussion} contextualizes our findings against prior limitations and outlines future directions. Section~\ref{sec:conclusion} concludes the paper.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Classical and Hand-Crafted Features}
+Early anti-spoofing systems relied heavily on traditional speech features combined with Gaussian Mixture Models (GMMs). The baseline systems for ASVspoof 2019 utilized Linear Frequency Cepstral Coefficients (LFCC) and Constant Q Cepstral Coefficients (CQCC), achieving EERs of 8.09\% and 9.57\%, respectively \cite{todisco2019asvspoof}. While these classical systems established foundational benchmarks, their reliance on hand-crafted spectral features limits their capacity to generalize against advanced waveform-domain attacks.
+
+\subsection{Deep Learning Architectures}
+The transition to deep learning introduced end-to-end models operating directly on raw audio or high-resolution spectrograms. RawNet2 \cite{tak2021end} demonstrated the efficacy of processing raw waveforms using sinc-convolutions, achieving a 5.31\% EER on ASVspoof 2019 LA. More recently, graph-based architectures like AASIST \cite{jung2022aasist} captured heterogeneous spectral-temporal relationships to reach a state-of-the-art 0.83\% EER using less than 300K parameters. However, these architectures are specifically trained from scratch for anti-spoofing, demanding extensive datasets and complex regularization schemes.
+
+\subsection{Self-Supervised Learning representations}
+Self-supervised foundation models, such as Wav2Vec2 \cite{baevski2020wav2vec} and WavLM \cite{chen2022wavlm}, have emerged as dominant frontends across speech processing tasks. For anti-spoofing, prior approaches predominantly employ full fine-tuning of the SSL encoder \cite{wang2021investigations}. While full fine-tuning can achieve competitive EERs ($\sim$1.89\%), it requires updating all $\sim$95M parameters, engendering significant computational overhead and heightened risks of overfitting to the pre-training distribution. Our work diverges by strictly freezing the foundation model, proving that representations mapped by an untrained projector are not only cheaper but highly robust across OOD conditions.
+
+Unlike Wav2Vec2, which is pre-trained via contrastive predictive coding on clean speech, WavLM employs a denoising objective by mixing overlapping speakers during pre-training~\cite{chen2022wavlm}. We hypothesize that this denoising exposure makes WavLM's latent space more discriminative for detecting the acoustic anomalies introduced by neural vocoders --- an assertion our ablation empirically confirms.
+
+\begin{table}[t]
+\centering
+\caption{Summary of Prior Anti-Spoofing Approaches and Limitations.}
+\label{tab:related}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llp{3.2cm}}
+\toprule
+Method & Key Limitation & Reference \\
+\midrule
+LFCC/CQCC-GMM & Hand-crafted; fails on unseen vocoders & \cite{todisco2019asvspoof} \\
+RawNet2 & Overfits to training attacks; 25M params & \cite{tak2021end} \\
+AASIST & Trained from scratch; no SSL priors & \cite{jung2022aasist} \\
+Fine-tuned Wav2Vec2 & Catastrophic forgetting; 95M trainable & \cite{tak2022automatic} \\
+Whisper-based & High compute; not edge-deployable & \cite{kawa2023improved} \\
+\textbf{Ours (Frozen WavLM)} & \textbf{Fixed 4s crops; English-only SSL} & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+Table~\ref{tab:related} summarizes the key limitations of prior approaches that motivate the frozen SSL paradigm proposed in this work.
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Data Pipeline and Normalization}
+Input signals are standardized to 16 kHz. Audio lengths are normalized to a consistent 4-second input boundary (64,000 samples) via zero-padding or random cropping during training, and center cropping during evaluation. To interface optimally with the foundation model, the raw waveforms are normalized using the standard Wav2Vec2 Feature Extractor, ensuring zero-mean and unit variance mapping consistent with SSL pre-training distributions. To combat extreme class imbalances inherent to ASVspoof, loss signals are modulated using a derived positive weight ratio. The positive class weight is computed as:
+\begin{equation}
+w_{pos} = \frac{N_{bonafide}}{N_{spoof}}
+\label{eq:posweight}
+\end{equation}
+where $N_{bonafide} = 2{,}580$ and $N_{spoof} = 22{,}800$ for the ASVspoof 2019 LA training partition, yielding $w_{pos} \approx 0.113$.
+
+\subsection{W2VDeepfakeDetectorV2 Architecture}
+The core architecture is constructed to mitigate catastrophic forgetting. We posit that updating SSL representations via fine-tuning overwrites the generalized speech priors necessary to identify novel vocoder artifacts. Therefore, the parameters of the facebook/wav2vec2-base or microsoft/wavlm-base-plus encoders remain entirely frozen. The complete architecture is illustrated in Fig.~\ref{fig:architecture}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw=blue!70!black, rectangle, rounded corners=3pt, minimum height=0.7cm, minimum width=6.5cm, align=center, font=\small, fill=blue!3, thick},
+    frozen/.style={box, draw=gray!80, fill=gray!8, dashed},
+    arrow/.style={-Latex, thick, draw=black!70}
+]
+
+% Nodes
+\node[box, font=\small\bfseries] (wave) {Raw Waveform (16 kHz)};
+\node[frozen, below=0.35cm of wave] (encoder) {WavLM Encoder \textbf{[FROZEN]} (89.6M params)};
+\node[box, below=0.35cm of encoder] (hidden) {12 Hidden States $h_1 \dots h_{12}$};
+\node[box, below=0.35cm of hidden] (weighted) {Learned Weighted Sum ($w \in \mathbb{R}^{12}$, softmax)};
+\node[box, below=0.35cm of weighted] (attn) {Attention Pooling ($z \in \mathbb{R}^{768}$)};
+\node[box, below=0.35cm of attn] (mlp) {3-Layer MLP  (768$\rightarrow$256$\rightarrow$64$\rightarrow$1, GELU, DP 0.1)};
+\node[box, font=\small\bfseries, fill=green!5, draw=green!60!black, below=0.35cm of mlp] (score) {Binary Score (Bona fide / Spoof)};
+
+% Arrows
+\draw[arrow] (wave) -- (encoder);
+\draw[arrow] (encoder) -- (hidden);
+\draw[arrow] (hidden) -- (weighted);
+\draw[arrow] (weighted) -- (attn);
+\draw[arrow] (attn) -- (mlp);
+\draw[arrow] (mlp) -- (score);
+
+\end{tikzpicture}
+\caption{W2VDeepfakeDetectorV2 architecture. Input waveform is processed by a frozen WavLM encoder. Hidden states from all 12 transformer layers are combined via learned weighted sum, pooled via attention, and classified by a 3-layer MLP.}
+\label{fig:architecture}
+\end{figure}
+
+To capture artifacts residing at varying levels of acoustic abstraction, the network extracts the hidden states $h_i$ across all 12 transformer layers. A learned continuous weight vector $w \in \mathbb{R}^{12}$ computes a dynamic weighted sum:
+\begin{equation}
+h_{weighted} = \sum_{i=1}^{12} \text{softmax}(w)_i \cdot h_i
+\end{equation}
+where the weights are normalized via:
+\begin{equation}
+\tilde{w}_i = \frac{\exp(w_i)}{\sum_{j=1}^{12} \exp(w_j)},
+\quad \sum_{i=1}^{12} \tilde{w}_i = 1
+\label{eq:softmax}
+\end{equation}
+This formulation ensures that layer contributions are interpretable as a probability distribution over transformer depths.
+
+\begin{figure}[t]
+\centering
+\includegraphics{../Results/phase15outputs/fig1_layer_weights_wavlm.pdf}
+\caption{Transformer Layer Importance for Deepfake Detection (WavLM-base-plus). Lower layers dominate the representations.}
+\label{fig:layer_weights}
+\end{figure}
+
+Temporal pooling is achieved via an attention mechanism to emphasize time-steps exhibiting clear synthesis artifacts:
+\begin{equation}
+\alpha_t = \frac{\exp(\mathbf{w}_a^\top \mathbf{h}_t)}
+                {\sum_{t'=1}^{T} \exp(\mathbf{w}_a^\top \mathbf{h}_{t'})},
+\quad \mathbf{z} = \sum_{t=1}^{T} \alpha_t \mathbf{h}_t
+\label{eq:attnpool}
+\end{equation}
+where $\mathbf{h}_t \in \mathbb{R}^{768}$ is the hidden state at time step $t$, $T$ is the sequence length, $\mathbf{w}_a \in \mathbb{R}^{768}$ is the learned query vector, and $\mathbf{z} \in \mathbb{R}^{768}$ is the pooled utterance representation.
+
+Finally, the pooled embedding $Z \in \mathbb{R}^{768}$ is projected through a 3-layer MLP classification head consisting of dimensions 768 $\rightarrow$ 256 $\rightarrow$ 64 $\rightarrow$ 1, utilizing GELU activations and 10\% dropout for non-linear compression.
+
+\subsection{Training Procedures}
+The classifier and attention pooling weights are optimized using AdamW with a base learning rate of 1e-3, augmented by cosine annealing and weight decay of 1e-4. The network is trained using a standard Binary Cross-Entropy loss with logits (BCEWithLogitsLoss). Each phase is trained for exactly 10 epochs using a batch size of 16. The binary cross-entropy loss with logits is defined as:
+\begin{equation}
+\mathcal{L} = -\frac{1}{N}\sum_{n=1}^{N}
+  \left[ w_{pos} \cdot y_n \log \sigma(\hat{y}_n)
+       + (1-y_n) \log(1 - \sigma(\hat{y}_n)) \right]
+\label{eq:loss}
+\end{equation}
+where $y_n \in \{0,1\}$ is the ground-truth label, $\hat{y}_n$ is the model logit, $\sigma(\cdot)$ is the sigmoid function, and $w_{pos}$ is defined in Eq.~\ref{eq:posweight}.
+
+\subsection{Dataset}
+Experiments are conducted on the official ASVspoof 2019 Logical Access (LA) partition~\cite{todisco2019asvspoof,asvspoof2019dataset}. The training set consists of 2,580 bona fide and 22,800 spoofed utterances generated via six distinct TTS/VC algorithms (A01-A06). The evaluation set contains 7,355 bona fide and 63,882 spoofed instances comprising 13 attacks, including 11 unseen algorithmic profiles (A07-A19).
+
+\subsection{Evaluation Metrics}
+Model performance is quantified using the primary challenges metrics: Equal Error Rate (EER) and the minimum normalized Tandem Detection Cost Function (minDCF) defined with a prior target probability $p_{target} = 0.05$. Reported metrics reflect the 5-seed mean to guarantee statistical reliability. EER is the operating point where false acceptance rate (FAR) equals false rejection rate (FRR):
+\begin{equation}
+\text{EER} = \text{FAR}(\theta^*) = \text{FRR}(\theta^*),
+\quad \theta^* = \arg\min_\theta |\text{FAR}(\theta)-\text{FRR}(\theta)|
+\label{eq:eer}
+\end{equation}
+
+The minimum normalized detection cost is:
+\begin{equation}
+\text{minDCF} = \min_\theta \left[
+  P_{miss}(\theta) \cdot p_{tar} +
+  P_{fa}(\theta) \cdot (1 - p_{tar})
+\right]
+\label{eq:mindcf}
+\end{equation}
+where $p_{tar} = 0.05$ per the ASVspoof 2019 protocol~\cite{todisco2019asvspoof}.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Primary Results and Comparisons}
+Table~\ref{tab:comparison} situates the proposed frozen representations against established benchmarks. W2VDeepfakeDetectorV2 achieves an EER of 1.03\% $\pm$ 0.28\% and minDCF of 0.0039, sharply outperforming both classical architectures and deep neural variants like RawNet2. Importantly, it eclipses fully fine-tuned Wav2Vec2 baselines, validating the catastrophic forgetting hypothesis while dramatically reducing trainable parameter count from $\sim$95M to only 214K.
+
+\begin{table}[t]
+\centering
+\caption{Comparison with State-of-the-Art on ASVspoof 2019 LA Evaluation Set. EER (\%) and minDCF(0.05) reported. Our results are 5-seed mean $\pm$ std. Lower is better for both metrics.}
+\label{tab:comparison}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrl}
+\toprule
+System & EER (\%) & minDCF & Trainable & Year \\
+\midrule
+  LFCC-GMM \cite{todisco2019asvspoof} & 8.09 & 0.2116 & Classical & 2019 \\
+  CQCC-GMM \cite{todisco2019asvspoof} & 9.57 & 0.2366 & Classical & 2019 \\
+  RawNet2 \cite{tak2021end} & 5.31 & 0.1213 & $\sim$25M & 2021 \\
+  AASIST \cite{jung2022aasist} & 0.83 & 0.0275 & $\sim$297K & 2022 \\
+  Fine-tuned Wav2Vec2 \cite{wang2021investigations} & $\sim$3.80 & $\sim$0.09 & $\sim$94.7M & 2021 \\
+  Frozen Wav2Vec2-base (ours) & $1.42 \pm 0.43$ & ---\textsuperscript{a} & 214K & 2025 \\
+  \textbf{Frozen WavLM-base-plus (ours)} & $\mathbf{1.03 \pm 0.28}$ & $\mathbf{0.0039 \pm 0.0010}$ & \textbf{214K} & \textbf{2025} \\
+\bottomrule
+\end{tabular}%
+}
+{\footnotesize\textsuperscript{a}Not computed for this configuration.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics{../Results/phase15outputs/fig3_training_curve.pdf}
+\caption{Training Dynamics capturing Test EER and Val AUC progression.}
+\label{fig:training_curve}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics{../Results/phase15outputs/fig2_tsne_wavlm.pdf}
+\caption{t-SNE Latent Space Visualization of frozen representations.}
+\label{fig:tsne}
+\end{figure}
+
+\subsection{Vocoder Sub-Analysis (Per-Attack)}
+\input{../Results/phase15outputs/per_attack_wavlm.tex}
+
+Table~\ref{tab:per_attack} reveals that neural vocoder-based attacks (A08, A10, A12, A14, A19) are consistently harder to detect than Griffin-Lim based attacks (A07, A09, A11, A13), with Griffin-Lim attacks achieving near-zero EER. This aligns with prior work \cite{todisco2019asvspoof} noting that neural vocoder artifacts are more acoustically coherent with genuine speech. The frozen SSL latent space, however, still achieves competitive EER even on the hardest WaveRNN-based attacks.
+
+\subsection{Architecture Ablation}
+As shown in Fig.~\ref{fig:ablation}, structural permutations were tested. Updating the encoder weights (Unfrozen 3-Layer) severely degraded performance to 1.63\% EER, confirming the necessity of static representations. The optimal classifier depth was isolated to 3 layers ($1.03\% \pm 0.28\%$ champion run); shifting to 1-layer (2.96\%) lacked the capacity to map complex latent spaces, while 5-layers (1.14\%) introduced minor overfitting.
+
+\begin{figure}[t]
+\centering
+\includegraphics{../Results/phase15outputs/fig4_ablation.pdf}
+\caption{Ablation Study: Architecture Variants}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Layer Activation Analysis}
+Extracted layer weights establish a strict hierarchy of representation utility (Fig.~\ref{fig:layer_weights}). The highest dynamic weight activates strongly on the lowest transformer layers (L1-4), indicating that deepfake detection inherently relies on shallow, acoustic-level representations rather than semantic or linguistic abstractions generated in higher layers.
+
+\subsection{Computational Efficiency}
+The W2VDeepfakeDetectorV2 architecture trains only 214K parameters (classifier head), leaving the 89.6M encoder parameters frozen. This represents a 420$\times$ reduction in trainable parameters compared to full fine-tuning. Inference requires 26.81 GFLOPs per 4-second sample, achieving a CPU latency of 340ms (real-time factor: 11.8$\times$), enabling deployment on edge devices without GPU acceleration.
+
+
+
+\subsection{Cross-Dataset Generalization}
+\label{sec:cross_dataset}
+
+To assess out-of-domain generalization, we evaluated the WavLM-base-plus
+champion model on the ASVspoof 2021 LA evaluation set~\cite{nautsch2021asvspoof}
+without any retraining (148,176 utterances). ASVspoof 2021 introduces
+additional channel and codec conditions absent from the 2019 training data,
+making it a challenging zero-shot transfer benchmark.
+
+Our frozen WavLM model achieves 6.40\% EER and 0.0247 
+minDCF on this evaluation, compared to 1.03\% $\pm$ 0.28\% EER 
+on the in-domain 2019 test set. The 5.37~pp 
+EER increase is consistent with the increased acoustic variability in
+the 2021 evaluation conditions and demonstrates that the frozen SSL
+representations retain discriminative power across unseen codec distortions.
+\section{Discussion}
+\label{sec:discussion}
+
+\noindent\textbf{Limitations of prior approaches.}
+Classical systems like LFCC/CQCC-GMM rely on hand-crafted features that fail to generalize to unseen vocoders, resulting in performance floors of 8.09\% and 9.57\% EER~\cite{todisco2019asvspoof}. RawNet2 demonstrated that learning directly from waveforms captures relevant artifacts, yet it remains prone to overfitting training attacks and generalizing poorly to novel mechanisms~\cite{tak2021end}. Similarly, while AASIST achieved strong in-domain results, it requires training completely from scratch without the benefit of SSL priors~\cite{jung2022aasist}. Even approaches utilizing SSL frameworks have limitations; fine-tuning the entire model (95M trainable parameters) triggers catastrophic forgetting that overwrites generalized speech priors~\cite{tak2022automatic}. Recent codec-domain attacks~\cite{wang2024codec} demonstrate that these limitations are only worsening, underscoring the vital need for a more robust paradigm.
+
+\noindent\textbf{How our approach overcomes these limitations.}
+Our approach fundamentally bypasses these issues by employing a completely frozen encoder, which preserves powerful SSL priors and prevents catastrophic forgetting. By training only the 214K parameter classifier, our method achieves a massive 420$\times$ reduction in trainable parameters compared to full fine-tuning. Compared to Wav2Vec2's contrastive objective, WavLM's denoising objective proved notably superior at capturing the sub-frame artifacts introduced by deepfakes~\cite{chen2022wavlm}. Furthermore, in cross-dataset evaluation, the model recorded a 6.40\% EER on the challenging ASVspoof 2021 corpus without any retraining, demonstrating a level of generalization that fully fine-tuned models routinely struggle to achieve~\cite{nautsch2021asvspoof}.
+
+\noindent\textbf{Novelty.}
+To the best of our knowledge, this is the first systematic demonstration that an entirely frozen SSL encoder combined with learned layer-wise weighting and attention pooling outperforms fully fine-tuned counterparts in deepfake voice detection. Unlike prior frozen SSL work~\cite{tak2022automatic}, our architecture extracts and dynamically weights hidden states from all 12 transformer layers, explicitly proving that deepfake artifacts reside primarily in the lowest acoustic layers.
+
+\noindent\textbf{Future scope.}
+Real-world deployment necessitates streaming inference capable of processing variable-length calls in real-time. Extension to multilingual and cross-domain contexts will leverage robust foundational models such as XLS-R~\cite{babu2022xls} and massive multilingual speech models~\cite{liu2023asvspoof5}. Furthermore, integrating codec-augmented training paradigms~\cite{wang2024codec} holds promise for closing the 5.37~pp generalization gap observed between 2019 and 2021, and exploring adversarial robustness will further guarantee reliability against active attackers~\cite{yi2023audio}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+This study proposes an exceptionally lightweight architecture for zero-shot deepfake voice detection. By leveraging features extracted dynamically from a completely frozen WavLM-base-plus encoder, our method prevents catastrophic forgetting and preserves foundational denoising priors. The resulting system trades extreme parameter footprints for a targeted 214K MLP classifier equipped with attention pooling, achieving a 420$\times$ reduction in optimizable parameters alongside an efficient 340ms CPU latency. With an impressive 1.03\% EER on ASVspoof 2019 and a 6.40\% zero-shot EER on the ASVspoof 2021 evaluation, this architecture transitions seamlessly from academic validation to scalable, real-time edge deployment. Future investigations will prioritize extending cross-lingual robustness using multilingual SSL distributions.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

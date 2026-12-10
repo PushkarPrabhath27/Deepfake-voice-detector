@@ -1,0 +1,26 @@
+{
+  "model_used": "focal_model.pt (epoch 1)",
+  "threshold": 0.36,
+  "temperature": 0.609544,
+  "test_eer": 20.9225,
+  "test_eer_true": 14.2129,
+  "test_auc": 0.9331,
+  "test_ece": 0.0575,
+  "val_auc_at_checkpoint": 0.9657,
+  "best_epoch": 1,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.0034746620235040094,
+      "val_auc": 0.9657482331344396,
+      "val_eer_diag": 9.497645211930926,
+      "test_auc": 0.9331201021337702,
+      "test_eer_at_0360": 22.626061491772454,
+      "test_eer_true": 14.212925717350497,
+      "val_test_gap": 13.128416279841527
+    }
+  ],
+  "phase7_baseline_eer": 10.89,
+  "temp_scaled_baseline_eer": 10.48,
+  "improvement_vs_baseline": -10.4425
+}

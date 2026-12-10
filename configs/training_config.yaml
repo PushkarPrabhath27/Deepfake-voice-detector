@@ -1,0 +1,57 @@
+# ============================================================================
+# DeepFake Voice Detector — Training Configuration
+# ============================================================================
+# Overrides/extends base_config.yaml for training runs.
+# Usage: hydra --config-name=training_config
+# ============================================================================
+
+defaults:
+  - base_config
+
+# ── Weights & Biases ─────────────────────────────────────────────────────────
+wandb:
+  project: deepfake-voice-detector
+  entity: null                # Set to your W&B username/team
+  run_name: null              # Auto-generated if null
+  tags: [training, v1]
+  log_interval_steps: 50      # Log metrics every N steps
+  log_model: true             # Upload best checkpoint to W&B
+
+# ── Checkpointing ───────────────────────────────────────────────────────────
+checkpoint:
+  dir: checkpoints
+  save_every_epoch: true
+  save_best_only: false       # Also save every epoch checkpoint
+  best_metric: val_eer        # Metric to track for best model
+  best_metric_mode: min       # Lower EER is better
+  max_checkpoints: 5          # Keep last N epoch checkpoints
+
+# ── Data Augmentation ───────────────────────────────────────────────────────
+augmentation:
+  phone_channel_enabled: true # Apply phone channel simulation
+  spec_augment_enabled: true  # Apply SpecAugment to spectrograms
+  mixup_enabled: false        # Mixup augmentation (experimental)
+  mixup_alpha: 0.2
+
+# ── Validation ───────────────────────────────────────────────────────────────
+validation:
+  run_every_n_epochs: 1
+  mc_dropout_on_val: true     # Use MC Dropout during validation
+  mc_dropout_passes_val: 10   # Fewer passes for faster validation
+  compute_calibration: true   # Compute ECE on validation set
+
+# ── Mixed Precision ──────────────────────────────────────────────────────────
+mixed_precision:
+  enabled: true
+  dtype: float16              # float16 or bfloat16
+
+# ── Distributed Training ────────────────────────────────────────────────────
+distributed:
+  enabled: false
+  backend: nccl
+  world_size: 1
+
+# ── Hardware ─────────────────────────────────────────────────────────────────
+hardware:
+  device: auto                # auto, cuda, cpu
+  compile_model: false        # torch.compile (PyTorch 2.x)

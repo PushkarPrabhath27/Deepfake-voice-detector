@@ -1,0 +1,86 @@
+﻿Total pooled: 86,725 samples
+  Original train: 25,380 | val: 24,844 | test: 36,501
+
+======================================================================
+ATTACK TYPE (TTS SYSTEM) DISTRIBUTION PER SPLIT
+======================================================================
+
+TRAIN FAKES (22,800):
+  A01       :  3,800
+  A02       :  3,800
+  A03       :  3,800
+  A04       :  3,800
+  A05       :  3,800
+  A06       :  3,800
+
+VAL FAKES (22,296):
+  A01       :  3,716
+  A02       :  3,716
+  A03       :  3,716
+  A04       :  3,716
+  A05       :  3,716
+  A06       :  3,716
+
+TEST FAKES (32,773):
+  A07       :  2,489
+  A08       :  2,544
+  A09       :  2,502
+  A10       :  2,531
+  A11       :  2,576
+  A12       :  2,500
+  A13       :  2,502
+  A14       :  2,517
+  A15       :  2,542
+  A16       :  2,488
+  A17       :  2,483
+  A18       :  2,571
+  A19       :  2,528
+
+======================================================================
+MISMATCH ANALYSIS
+======================================================================
+  Val attacks:    ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']
+  Test attacks:   ['A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19']
+  Train attacks:  ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']
+  In TEST but NOT in VAL:  ['A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19']
+  In VAL  but NOT in TEST: ['A01', 'A02', 'A03', 'A04', 'A05', 'A06']
+  In TEST but NOT in TRAIN:['A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19']
+
+======================================================================
+STRATIFIED RE-SPLIT (70/15/15 by attack_type + codec_label + label)
+======================================================================
+  Stratification buckets: 100
+    (0, 'bonafide', 0): 1,642 samples
+    (0, 'bonafide', 1): 1,802 samples
+    (0, 'bonafide', 2): 1,779 samples
+    (0, 'bonafide', 3): 1,841 samples
+    (0, 'bonafide', 4): 1,792 samples
+    (1, 'A01', 0): 1,472 samples
+    (1, 'A01', 1): 1,548 samples
+    (1, 'A01', 2): 1,544 samples
+    (1, 'A01', 3): 1,494 samples
+    (1, 'A01', 4): 1,458 samples
+
+New split sizes:
+  Train: 60,703 (70.0%)
+  Val:   13,011   (15.0%)
+  Test:  13,011  (15.0%)
+
+======================================================================
+VERIFICATION: Attack type coverage in new splits
+======================================================================
+  All attack types: ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19']
+  New val  attacks: ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19']
+  New test attacks: ['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'A11', 'A12', 'A13', 'A14', 'A15', 'A16', 'A17', 'A18', 'A19']
+  Val  coverage: 19/19 (100%)
+  Test coverage: 19/19 (100%)
+  SUCCESS: All attack types present in both val and test!
+
+Saved new manifests to C:\Users\pushk\OneDrive\Documents\cyberproject\deepfake_voice_detector\Results\phase9outputs
+  train.json: 60,703
+  val.json:   13,011
+  test.json:  13,011
+
+NEXT STEP: Upload new manifests to Kaggle and retrain Phase 7 from scratch.
+  Use same architecture (TransformerBranch x3) + BCE loss.
+  Checkpoint on val AUC. Expected EER < 8% with representative val.

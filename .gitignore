@@ -1,0 +1,95 @@
+# DeepFake Voice Detector — .gitignore
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Virtual Environment ──────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Data & Audio (never commit raw datasets or audio clips) ──────────────────
+data/raw/
+data/processed/
+data/simulated/
+data/noise_library/
+*.flac
+*.wav
+*.mp3
+*.ogg
+*.m4a
+
+# ── Model Artifacts & Pickles (exceed GitHub size limits; host externally) ─────
+checkpoints/
+models/
+*.onnx
+*.pt
+*.pth
+*.pkl
+*.safetensors
+*.bin
+
+# ── Upstream / External Clones ───────────────────────────────────────────────
+ASVspoof2021/
+
+# ── Large Intermediate Result Dumps (>2 MB) ──────────────────────────────────
+Results/phase1outputs/*.json
+Results/phase8outputs/*.csv
+Results/phase9outputs/
+Results/phase14outputs/w2v2_scores.txt
+Results/phase15outputs/wavlm_scores.txt
+Results/phase15outputs/wavlm_tsne_data.json
+Results/phase15outputs/wavlm_tsne_embeddings.json
+Results/phase15outputs/trackA_results/phase15/wavlm_scores.txt
+Results/phase15outputs/trackA_results/phase15/wavlm_tsne_data.json
+Results/phase15outputs/trackC_results/asvspoof2021_scores.txt
+
+# ── Archives, Submission Bundles & Paper Build Artifacts ─────────────────────
+*.zip
+submission_package/
+paper/backups/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.toc
+paper/*.synctex.gz
+
+# ── Logs & Experiment Tracking ───────────────────────────────────────────────
+logs/
+wandb/
+*.log
+
+# ── IDE & OS ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Environment Variables & Secrets ──────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ── Evaluation Scratch & Coverage ────────────────────────────────────────────
+evaluation/
+.ipynb_checkpoints/
+htmlcov/
+.coverage
+coverage.xml
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

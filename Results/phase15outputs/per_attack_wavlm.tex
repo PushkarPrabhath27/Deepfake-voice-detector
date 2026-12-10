@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Per-Attack EER and minDCF: WavLM-base-plus Champion Model on ASVspoof 2019 LA Evaluation Partition}
+\label{tab:per_attack}
+\begin{tabular}{llrrrr}
+\toprule
+Attack & Vocoder Type & $N_{\text{fake}}$ & EER (\%) & minDCF & AUC \\
+\midrule
+  A07 & Griffin-Lim (vocoder-free) & 2489 & 0.40 & 0.0021 & 0.9998 \\
+  A08 & WaveNet vocoder & 2544 & 1.64 & 0.0062 & 0.9922 \\
+  A09 & Griffin-Lim (vocoder-free) & 2502 & 0.03 & 0.0001 & 1.0000 \\
+  A10 & WaveRNN vocoder & 2531 & 2.30 & 0.0105 & 0.9846 \\
+  A11 & Griffin-Lim (vocoder-free) & 2576 & 0.19 & 0.0009 & 1.0000 \\
+  A12 & WaveNet vocoder & 2500 & 0.19 & 0.0011 & 1.0000 \\
+  A13 & Griffin-Lim (vocoder-free) & 2502 & 0.00 & 0.0000 & 1.0000 \\
+  A14 & WaveGlow vocoder & 2517 & 0.35 & 0.0014 & 0.9999 \\
+  A15 & WaveRNN vocoder & 2542 & 0.91 & 0.0058 & 0.9984 \\
+  A16 & Waveform concatenation & 2488 & 0.19 & 0.0009 & 1.0000 \\
+  A17 & Neural vocoder (hybrid) & 2483 & 0.95 & 0.0038 & 0.9986 \\
+  A18 & Waveform filtering & 2571 & 1.18 & 0.0059 & 0.9970 \\
+  A19 & WaveRNN vocoder & 2528 & 0.41 & 0.0013 & 0.9995 \\
+\bottomrule
+\end{tabular}
+\end{table}

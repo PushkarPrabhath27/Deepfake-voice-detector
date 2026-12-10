@@ -1,0 +1,24 @@
+{
+  "adopted": true,
+  "temperature_T": 0.609544,
+  "val": {
+    "ece_before": 0.0516,
+    "ece_after": 0.0,
+    "eer_before": 7.5746,
+    "eer_after": 7.5746,
+    "auc_before": 0.977,
+    "auc_after": 0.978,
+    "split": "val"
+  },
+  "test": {
+    "ece_before": 0.143,
+    "ece_after": 0.079,
+    "eer_before": 10.7804,
+    "eer_after": 11.1826,
+    "auc_before": 0.9473,
+    "auc_after": 0.9432,
+    "split": "test"
+  },
+  "gap_detected": true,
+  "isotonic_path": "C:\\Users\\pushk\\OneDrive\\Documents\\cyberproject\\deepfake_voice_detector\\Results\\phase8outputs\\isotonic_calibrator.pkl"
+}

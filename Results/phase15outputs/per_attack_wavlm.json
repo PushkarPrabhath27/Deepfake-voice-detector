@@ -1,0 +1,93 @@
+{
+  "A07": {
+    "eer": 0.4021,
+    "mindcf": 0.00205,
+    "auc": 0.999836,
+    "n_fake": 2489,
+    "vocoder": "Griffin-Lim (vocoder-free)"
+  },
+  "A08": {
+    "eer": 1.6401,
+    "mindcf": 0.006205,
+    "auc": 0.992187,
+    "n_fake": 2544,
+    "vocoder": "WaveNet vocoder"
+  },
+  "A09": {
+    "eer": 0.0268,
+    "mindcf": 0.0001,
+    "auc": 0.999999,
+    "n_fake": 2502,
+    "vocoder": "Griffin-Lim (vocoder-free)"
+  },
+  "A10": {
+    "eer": 2.2956,
+    "mindcf": 0.010515,
+    "auc": 0.98458,
+    "n_fake": 2531,
+    "vocoder": "WaveRNN vocoder"
+  },
+  "A11": {
+    "eer": 0.1909,
+    "mindcf": 0.000898,
+    "auc": 0.999961,
+    "n_fake": 2576,
+    "vocoder": "Griffin-Lim (vocoder-free)"
+  },
+  "A12": {
+    "eer": 0.1939,
+    "mindcf": 0.001104,
+    "auc": 0.999953,
+    "n_fake": 2500,
+    "vocoder": "WaveNet vocoder"
+  },
+  "A13": {
+    "eer": 0.0,
+    "mindcf": 0.0,
+    "auc": 1.0,
+    "n_fake": 2502,
+    "vocoder": "Griffin-Lim (vocoder-free)"
+  },
+  "A14": {
+    "eer": 0.3467,
+    "mindcf": 0.00138,
+    "auc": 0.99989,
+    "n_fake": 2517,
+    "vocoder": "WaveGlow vocoder"
+  },
+  "A15": {
+    "eer": 0.9084,
+    "mindcf": 0.005828,
+    "auc": 0.998359,
+    "n_fake": 2542,
+    "vocoder": "WaveRNN vocoder"
+  },
+  "A16": {
+    "eer": 0.1944,
+    "mindcf": 0.000891,
+    "auc": 0.999972,
+    "n_fake": 2488,
+    "vocoder": "Waveform concatenation"
+  },
+  "A17": {
+    "eer": 0.9527,
+    "mindcf": 0.003805,
+    "auc": 0.99863,
+    "n_fake": 2483,
+    "vocoder": "Neural vocoder (hybrid)"
+  },
+  "A18": {
+    "eer": 1.1796,
+    "mindcf": 0.005891,
+    "auc": 0.997022,
+    "n_fake": 2571,
+    "vocoder": "Waveform filtering"
+  },
+  "A19": {
+    "eer": 0.4124,
+    "mindcf": 0.001299,
+    "auc": 0.99952,
+    "n_fake": 2528,
+    "vocoder": "WaveRNN vocoder"
+  }
+}

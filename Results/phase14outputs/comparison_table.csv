@@ -1,0 +1,7 @@
+System,EER (%),minDCF,Params Trained,Year,Source
+LFCC-GMM (official 2019),8.09,0.2116,classical,2019,[1]
+CQCC-GMM (official 2019),9.57,0.2366,classical,2019,[1]
+RawNet2,5.31,0.1213,~25M,2021,[2]
+AASIST,0.83,0.0275,~297K,2022,[3]
+Wav2Vec2 (Fine-Tuned) [4],1.89,0.0520,~95M,2022,[4]
+Ours (Frozen Wav2Vec2 V2),1.42,0.0054,250K,2025,Ours

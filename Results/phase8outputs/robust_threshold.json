@@ -1,0 +1,21 @@
+{
+  "production_threshold": 0.5468,
+  "threshold_std": 0.0021,
+  "fold_thresholds": [
+    0.5478,
+    0.5503,
+    0.5441,
+    0.5468,
+    0.5458
+  ],
+  "test_eer_cv": 11.2077,
+  "test_far_cv": 1.904,
+  "test_frr_cv": 20.5114,
+  "test_eer_phase3": 10.7475,
+  "test_eer_phase5": 11.2074,
+  "test_eer_phase8a": 10.4815,
+  "test_eer_true": 10.7804,
+  "test_auc": 0.9473,
+  "val_auc": 0.977,
+  "target_achieved": false
+}

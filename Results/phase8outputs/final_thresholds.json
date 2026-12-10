@@ -1,0 +1,16 @@
+{
+  "strategy": "confidence_weighted",
+  "global_threshold": 0.36,
+  "high_confidence_cutoff": 0.7,
+  "low_confidence_cutoff": 0.5,
+  "per_codec_thresholds": {
+    "Unknown": 0.5461,
+    "AMR-NB": 0.5576,
+    "G711a": 0.5382,
+    "G711u": 0.5436,
+    "GSM-FR": 0.5486,
+    "Opus": 0.5459
+  },
+  "n_samples": 36501,
+  "eer_confidence_weighted": 10.4815
+}

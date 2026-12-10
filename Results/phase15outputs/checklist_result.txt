@@ -1,0 +1,71 @@
+﻿======================================================================
+CIA-FG DEEPFAKE DETECTION ΓÇö FINAL SUBMISSION CHECKLIST
+======================================================================
+
+ΓöÇΓöÇ MODEL ARTIFACTS ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Γ£à PASS  WavLM champion checkpoint exists
+Γ£à PASS  WavLM inference scores file exists
+Γ£à PASS  WavLM layer weights JSON exists
+Γ£à PASS  WavLM t-SNE embeddings exist
+Γ£à PASS  wavlm_scores.txt has 1000+ entries  [71237 lines]
+Γ£à PASS  Scores are in [0,1] range (sigmoid applied)
+
+ΓöÇΓöÇ STATISTICAL RESULTS ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Γ£à PASS  WavLM mean EER < 2.0%  [1.0300%]
+Γ£à PASS  WavLM EER std < 0.5%  [0.2800%]
+Γ£à PASS  WavLM mean AUC > 0.998  [0.9990]
+Γ£à PASS  minDCF recorded  [0.003922]
+Γ£à PASS  Trainable params < 300K (efficiency claim valid)  [214,000]
+
+ΓöÇΓöÇ PER-ATTACK BREAKDOWN ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Γ¥î FAIL  Per-attack: all 13 entries (A07-A19)  [found 14]
+Γ£à PASS  Per-attack LaTeX table exists
+Γ¥î FAIL  Per-attack EERs plausible  [max=50.00%]
+Γ£à PASS  Per-attack EERs non-negative  [min=0.00%]
+
+ΓöÇΓöÇ COMPARISON TABLE ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Γ£à PASS  Comparison table references WavLM
+Γ£à PASS  Comparison table includes AASIST baseline
+Γ£à PASS  Comparison table includes RawNet2
+
+ΓöÇΓöÇ PAPER FIGURES ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Γ£à PASS  fig1_layer_weights_wavlm: PDF exists and non-empty  [24002 bytes]
+Γ£à PASS  fig2_tsne_wavlm: PDF exists and non-empty  [42985 bytes]
+Γ£à PASS  fig3_training_curve: PDF exists and non-empty  [18980 bytes]
+Γ£à PASS  fig4_ablation: PDF exists and non-empty  [26930 bytes]
+
+ΓöÇΓöÇ PAPER CONTENT ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Γ£à PASS  Paper mentions WavLM
+Γ£à PASS  Paper declares WavLM as champion model
+Γ£à PASS  At least 15 citations  [found 15]
+Γ£à PASS  Bibliography command present
+Γ£à PASS  references.bib file exists
+Γ£à PASS  Bibliography has 15+ entries  [found 18]
+Γ£à PASS  Required citation present: baevski2020
+Γ£à PASS  Required citation present: chen2022wavlm
+Γ£à PASS  Required citation present: jung2022aasist
+Γ£à PASS  Required citation present: tak2021end
+Γ£à PASS  Required citation present: todisco2019
+Γ£à PASS  Per-attack Table 2 referenced (\label{tab:per_attack})
+Γ£à PASS  Comparison Table 1 referenced (\label{tab:comparison})
+Γ£à PASS  Fig1 path ΓåÆ WavLM layer heatmap
+Γ£à PASS  Fig2 path ΓåÆ WavLM t-SNE
+Γ£à PASS  minDCF metric stated in paper
+Γ£à PASS  Trainable-parameter efficiency (214K) stated
+Γ£à PASS  0.77% NOT in abstract (correct champion headline)
+
+ΓöÇΓöÇ COMPILED PDF ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Γ¥î FAIL  paper/main.pdf compiled and exists
+
+ΓöÇΓöÇ CROSS-DATASET TEST (OPTIONAL) ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+ΓÜá∩╕Å  WARN  ASVspoof 2021 cross-dataset results exist
+     ΓåÆ OPTIONAL but strongly recommended for INTERSPEECH 2026
+     ΓåÆ Run gen_phase15_crossdataset.py on Kaggle
+
+======================================================================
+RESULT: 38 PASS  |  3 FAIL  |  1 WARN
+
+≡ƒö┤ FIX THESE BEFORE SUBMISSION:
+   ΓåÆ Per-attack: all 13 entries (A07-A19)  (found 14)
+   ΓåÆ Per-attack EERs plausible  (max=50.00%)
+   ΓåÆ paper/main.pdf compiled and exists

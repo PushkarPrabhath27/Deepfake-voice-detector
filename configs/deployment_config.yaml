@@ -1,0 +1,61 @@
+# ============================================================================
+# DeepFake Voice Detector — Deployment Configuration
+# ============================================================================
+# Production serving configuration for the FastAPI + ONNX inference stack.
+# ============================================================================
+
+defaults:
+  - base_config
+
+# ── ONNX Model Paths ────────────────────────────────────────────────────────
+onnx:
+  model_dir: models/final
+  branch_mel: models/final/branch_mel.onnx
+  branch_cqt: models/final/branch_cqt.onnx
+  branch_phase: models/final/branch_phase.onnx
+  codec_classifier: models/final/codec_classifier.onnx
+  execution_providers: [CUDAExecutionProvider, CPUExecutionProvider]
+
+# ── API Server ───────────────────────────────────────────────────────────────
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 4                  # Uvicorn worker count
+  request_timeout_sec: 30
+  max_request_size_mb: 10     # Max audio file upload size
+  cors_origins: ["*"]         # Restrict in production
+
+# ── Inference ────────────────────────────────────────────────────────────────
+inference:
+  mc_dropout_passes: 30       # Full MC Dropout in production
+  thread_pool_size: 4         # CPU thread pool for MC inference
+  max_audio_duration_sec: 30  # Reject audio longer than this
+  batch_timeout_ms: 50        # Max wait for batching
+
+# ── Streaming ────────────────────────────────────────────────────────────────
+streaming:
+  packet_size_samples: 160    # 20ms at 8kHz
+  buffer_size_sec: 2.0        # Accumulate before inference
+  overlap_sec: 1.0            # Overlap between windows
+  emit_interval_sec: 1.0      # Emit results every N seconds
+
+# ── Monitoring ───────────────────────────────────────────────────────────────
+monitoring:
+  prometheus_enabled: true
+  prometheus_port: 9090
+  health_check_path: /health
+  metrics_path: /metrics
+
+# ── Privacy ──────────────────────────────────────────────────────────────────
+privacy:
+  log_raw_audio: false        # NEVER true in production
+  log_spectrograms: false     # NEVER true in production
+  retention_days: 7           # Auto-purge flagged feature logs
+  audit_log_path: logs/audit.jsonl
+
+# ── Redis (for rate limiting and caching) ────────────────────────────────────
+redis:
+  host: localhost
+  port: 6379
+  db: 0
+  cache_ttl_sec: 300          # Cache predictions for 5 min

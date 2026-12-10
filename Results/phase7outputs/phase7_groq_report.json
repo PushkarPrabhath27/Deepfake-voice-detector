@@ -1,0 +1,101 @@
+[
+  {
+    "sample_id": 1,
+    "score": 0.3351,
+    "threshold": 0.5461,
+    "true_label": 0,
+    "decision": "REAL",
+    "correct": true,
+    "codec_detected": "Opus",
+    "branch_variance": 0.19938,
+    "groq_analysis": "The branches disagree due to varying feature extraction methods. Opus codec detection suggests trusting the Phase branch. The system correctly identified the voice as bonafide, but high branch variance poses a risk. A human reviewer should verify the audio to confirm the decision."
+  },
+  {
+    "sample_id": 2,
+    "score": 0.3342,
+    "threshold": 0.5461,
+    "true_label": 0,
+    "decision": "REAL",
+    "correct": true,
+    "codec_detected": "G711a",
+    "branch_variance": 0.199257,
+    "groq_analysis": "The branches disagree due to varying feature extraction methods. G711a codec detection suggests trusting the Mel branch. The system correctly identified the voice as bonafide, but high branch variance poses a risk. A human reviewer should verify the audio to confirm the decision."
+  },
+  {
+    "sample_id": 3,
+    "score": 0.3276,
+    "threshold": 0.5461,
+    "true_label": 0,
+    "decision": "REAL",
+    "correct": true,
+    "codec_detected": "G711u",
+    "branch_variance": 0.198908,
+    "groq_analysis": "The branches disagree due to inconsistent scoring, with Phase branch scoring significantly higher. G711u codec detection suggests trusting the Mel branch. The system correctly identified the voice as bonafide, but high branch variance poses a risk. A human reviewer should verify the audio to confirm the decision."
+  },
+  {
+    "sample_id": 4,
+    "score": 0.3348,
+    "threshold": 0.5461,
+    "true_label": 0,
+    "decision": "REAL",
+    "correct": true,
+    "codec_detected": "G711a",
+    "branch_variance": 0.198392,
+    "groq_analysis": "The branches disagree due to inconsistent scoring, with the Phase branch dominating. G711a codec detection suggests trusting the Mel branch. The system correctly identified the voice as bonafide, but high branch variance poses a risk. A human reviewer should verify the audio to confirm the decision."
+  },
+  {
+    "sample_id": 5,
+    "score": 0.3249,
+    "threshold": 0.5461,
+    "true_label": 0,
+    "decision": "REAL",
+    "correct": true,
+    "codec_detected": "AMR-NB",
+    "branch_variance": 0.198349,
+    "groq_analysis": "The branches disagree due to the sample's unique characteristics. The detected AMR-NB codec suggests the CQT branch is most reliable. The system correctly identified the voice as bonafide, but the high branch variance poses a risk. A human reviewer should verify the audio to confirm the decision."
+  },
+  {
+    "sample_id": 6,
+    "score": 0.3376,
+    "threshold": 0.5461,
+    "true_label": 1,
+    "decision": "REAL",
+    "correct": false,
+    "codec_detected": "G711a",
+    "branch_variance": 0.198284,
+    "groq_analysis": "The branches disagree due to inconsistent scoring, with the Phase branch dominating. The detected G711a codec suggests the Mel branch is most reliable. However, the system incorrectly classified the sample as bonafide, posing a security risk. A human reviewer should re-examine the sample, prioritizing the Mel branch score."
+  },
+  {
+    "sample_id": 7,
+    "score": 0.3387,
+    "threshold": 0.5461,
+    "true_label": 1,
+    "decision": "REAL",
+    "correct": false,
+    "codec_detected": "G711u",
+    "branch_variance": 0.197474,
+    "groq_analysis": "The branches disagree due to inconsistent scoring, with the Phase branch score being significantly higher. The detected G711u codec suggests the Mel branch is most reliable. However, the system incorrectly classified the sample as bonafide, posing a security risk. A human reviewer should re-examine the sample, prioritizing the Mel branch score."
+  },
+  {
+    "sample_id": 8,
+    "score": 0.3396,
+    "threshold": 0.5461,
+    "true_label": 1,
+    "decision": "REAL",
+    "correct": false,
+    "codec_detected": "G711a",
+    "branch_variance": 0.197386,
+    "groq_analysis": "The branches disagree due to inconsistent scoring, with the Phase branch heavily contradicting the others. The detected G711a codec suggests the Mel branch is most reliable. However, the system incorrectly classified the sample as bonafide, posing a security risk. A human reviewer should re-examine the audio, prioritizing the Mel branch's low score."
+  },
+  {
+    "sample_id": 9,
+    "score": 0.3375,
+    "threshold": 0.5461,
+    "true_label": 1,
+    "decision": "REAL",
+    "correct": false,
+    "codec_detected": "G711a",
+    "branch_variance": 0.197333,
+    "groq_analysis": "The branches disagree due to inconsistent scoring, with Phase branch scoring significantly higher. G711a codec detection suggests trusting the Mel branch, which scored lowest. The system's incorrect bonafide decision poses a security risk. A human reviewer should re-examine the recording, prioritizing the Mel branch's low score."
+  }
+]

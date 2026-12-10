@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Comparison with State-of-the-Art on ASVspoof 2019 LA Evaluation Set. EER (\%) and minDCF(0.05) reported. Our results are 5-seed mean $\pm$ std. Lower is better for both metrics.}
+\label{tab:comparison}
+\begin{tabular}{lrrrl}
+\toprule
+System & EER (\%) & minDCF & Trainable & Year \\
+\midrule
+  LFCC-GMM \cite{todisco2019asvspoof} & 8.09 & 0.2116 & Classical & 2019 \\
+  CQCC-GMM \cite{todisco2019asvspoof} & 9.57 & 0.2366 & Classical & 2019 \\
+  RawNet2 \cite{tak2021end} & 5.31 & 0.1213 & $\sim$25M & 2021 \\
+  AASIST \cite{jung2022aasist} & 0.83 & 0.0275 & $\sim$297K & 2022 \\
+  Fine-tuned Wav2Vec2 \cite{wang2021investigations} & $\sim$3.80 & $\sim$0.09 & $\sim$94.7M & 2021 \\
+  Frozen Wav2Vec2-base (ours) & $1.42 \pm 0.43$ & --- & 214K & 2025 \\
+  \textbf{Frozen WavLM-base-plus (ours)} & $\mathbf{1.03 \pm 0.28}$ & $\mathbf{0.0039 \pm 0.0010}$ & \textbf{214K} & \textbf{2025} \\
+\bottomrule
+\end{tabular}
+\end{table}
