@@ -75,7 +75,6 @@ def load_audio(
                 audio,
                 orig_sr=orig_sr,
                 target_sr=sample_rate,
-                res_type="kaiser_best",
             )
 
         # ── Crop or pad to exact segment length ─────────────────────────

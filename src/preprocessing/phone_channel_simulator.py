@@ -145,7 +145,6 @@ class PhoneChannelSimulator:
                 audio,
                 orig_sr=orig_sr,
                 target_sr=target_sr,
-                res_type="kaiser_best",
             )
 
         # ── Step 2: Codec simulation ─────────────────────────────────────

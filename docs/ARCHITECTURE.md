@@ -11,6 +11,10 @@ This repository captures the complete engineering and research trajectory across
 
 Implemented in [`notebooks/phase15_cell1_arch.py`](../notebooks/phase15_cell1_arch.py) (with the Phase 11 Wav2Vec2 precursor in [`src/models/wav2vec_model.py`](../src/models/wav2vec_model.py)).
 
+<div align="center">
+  <img src="figures/architecture.png" alt="W2VDeepfakeDetectorV2 Architecture" width="60%" />
+</div>
+
 ### Design Rationale
 
 - **Why freeze the backbone?** Fine-tuning all ~95M SSL parameters on 25,380 ASVspoof 2019 training utterances overfits to the six training vocoders (`A01–A06`) and degrades out-of-domain generalization (unfreezing increased EER from `1.03%` to `1.63%` in our ablation).
