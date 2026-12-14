@@ -25,6 +25,7 @@ class TestLoadAudio:
         t = np.linspace(0, duration_sec, int(sr * duration_sec), endpoint=False)
         audio = (0.5 * np.sin(2 * np.pi * 440 * t)).astype(np.float32)
         tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        tmp.close()
         sf.write(tmp.name, audio, sr)
         return tmp.name
 
@@ -70,6 +71,7 @@ class TestLoadAudio:
             0.3 * np.sin(2 * np.pi * 880 * t),
         ]).astype(np.float32)
         tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+        tmp.close()
         sf.write(tmp.name, stereo.T, sr)  # soundfile expects (samples, channels)
         try:
             result = load_audio(tmp.name, sample_rate=8000, segment_samples=16000)

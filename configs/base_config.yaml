@@ -26,7 +26,7 @@ mel_spectrogram:
 # ── Constant-Q Transform ────────────────────────────────────────────────────
 cqt:
   hop_length: 160
-  fmin: 32.703                # C1 note in Hz
+  fmin: 27.5                  # A0 note in Hz (84 bins stay below 4 kHz Nyquist)
   n_bins: 84                  # 7 octaves × 12 bins/octave
   bins_per_octave: 12
   filter_scale: 1

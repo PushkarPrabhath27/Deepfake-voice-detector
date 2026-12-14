@@ -2,7 +2,7 @@
 CQT (Constant-Q Transform) Extractor
 =======================================
 Computes log-magnitude CQT for harmonic structure analysis.
-84 bins covering 7 octaves from C1 (32.7 Hz) with 12 bins per octave.
+84 bins covering 7 octaves from A0 (27.5 Hz) with 12 bins per octave.
 
 Author: Pushkal
 """
@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 # ── Default Parameters ───────────────────────────────────────────────────────
 DEFAULT_SR = 8000
 DEFAULT_HOP_LENGTH = 160
-DEFAULT_FMIN = 32.703       # C1 note in Hz
+DEFAULT_FMIN = 27.5         # A0 note in Hz (7 octaves = 84 bins fit below 4 kHz Nyquist)
 DEFAULT_N_BINS = 84         # 7 octaves × 12 bins
 DEFAULT_BINS_PER_OCTAVE = 12
 DEFAULT_FILTER_SCALE = 1
@@ -38,7 +38,7 @@ class CQTExtractor:
     Args:
         sr: Sample rate. Default 8000.
         hop_length: Hop size. Default 160.
-        fmin: Minimum frequency (Hz). Default 32.703 (C1).
+        fmin: Minimum frequency (Hz). Default 27.5 (A0).
         n_bins: Number of CQT frequency bins. Default 84.
         bins_per_octave: Frequency resolution. Default 12.
         filter_scale: Filter length scaling. Default 1.
