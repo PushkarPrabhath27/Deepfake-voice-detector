@@ -42,10 +42,6 @@ jobs:
           pytest tests/unit/ -v --tb=short 2>&1 | tee pytest.log
           rc=${PIPESTATUS[0]}
           if [ "$rc" -ne 0 ]; then
-            python -c "
-lines = open('pytest.log').read().splitlines()
-msg = ' | '.join([l for l in lines if 'ERROR' in l or l.startswith('E   ') or 'ModuleNotFound' in l or 'ImportError' in l][-12:]) or ' | '.join(lines[-10:])
-print('::error::' + msg[:1000])
-"
+            python -c "lines = open('pytest.log').read().splitlines(); msg = ' | '.join([l for l in lines if 'ERROR' in l or l.startswith('E   ') or 'ModuleNotFound' in l or 'ImportError' in l][-12:]) or ' | '.join(lines[-10:]); print('::error::' + msg[:1000])"
           fi
           exit "$rc"
