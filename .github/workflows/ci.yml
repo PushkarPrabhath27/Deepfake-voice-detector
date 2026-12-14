@@ -38,11 +38,4 @@ jobs:
         env:
           PYTHONPATH: .
         run: |
-          set +e
-          pytest tests/unit/ -v --tb=short > pytest.log 2>&1
-          rc=$?
-          cat pytest.log
-          if [ "$rc" -ne 0 ]; then
-            python -c "lines = open('pytest.log').read().splitlines(); msg = ' | '.join([l for l in lines if 'ERROR' in l or l.startswith('E   ') or 'ModuleNotFound' in l or 'ImportError' in l][-15:]) or ' | '.join(lines[-15:]); print('::error::' + msg[:1000])"
-          fi
-          exit "$rc"
+          pytest tests/unit/ -v --tb=short

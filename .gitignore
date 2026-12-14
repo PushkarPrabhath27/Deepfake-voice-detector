@@ -27,8 +27,8 @@ data/noise_library/
 *.m4a
 
 # ── Model Artifacts & Pickles (exceed GitHub size limits; host externally) ─────
-checkpoints/
-models/
+/checkpoints/
+/models/
 *.onnx
 *.pt
 *.pth
@@ -85,7 +85,7 @@ Thumbs.db
 *.key
 
 # ── Evaluation Scratch & Coverage ────────────────────────────────────────────
-evaluation/
+/evaluation/
 .ipynb_checkpoints/
 htmlcov/
 .coverage
